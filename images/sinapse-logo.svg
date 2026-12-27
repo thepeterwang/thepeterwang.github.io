@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="SINAPSE">
+  <circle cx="50" cy="50" r="49" fill="#fff"/>
+  <text x="50" y="53" text-anchor="middle" textLength="74" lengthAdjust="spacingAndGlyphs" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#1C55BC">SINAPSE</text>
+  <rect x="13" y="58.5" width="74" height="2.6" fill="#8DA4DA"/>
+</svg>
