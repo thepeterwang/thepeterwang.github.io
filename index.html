@@ -4,20 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Peter Wang, PhD</title>
-<meta name="description" content="Peter Wang, PhD: Research Fellow at The N.1 Institute for Health, National University of Singapore. AI-driven digital medicine, combination therapy optimization, N-of-1 health and longevity.">
+<meta name="description" content="Peter Wang, PhD: Research Fellow at The Institute for Digital Medicine, National University of Singapore. AI-driven digital medicine, combination therapy optimization, N-of-1 health and longevity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #faf8f4;
+    --paper: #f7f7f7;
     --card: #ffffff;
-    --ink: #1c2230;
-    --muted: #5d6474;
-    --line: #e4e0d8;
-    --accent: #1f6f6b;
-    --accent-soft: #e3efed;
-    --warm: #b5562f;
+    --ink: #053061;
+    --muted: #4a5a70;
+    --line: #dbe5ec;
+    --accent: #053061;
+    --accent-soft: #d1e5f0;
+    --warm: #d6604d;
+    --red: #b2182b;
     --serif: "Fraunces", Georgia, "Times New Roman", serif;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --max: 1040px;
@@ -45,12 +46,15 @@
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
   nav .brand { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); white-space: nowrap; }
-  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; overflow-x: auto; }
-  nav ul a { color: var(--muted); font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+  nav ul { list-style: none; display: flex; gap: 17px; margin: 0; padding: 0; overflow-x: auto; }
+  nav ul a { color: var(--muted); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
   nav ul a:hover { color: var(--ink); text-decoration: none; }
 
   /* Hero */
-  header.hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); }
+  header.hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+  header.hero > .wrap { position: relative; z-index: 1; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 35%, #000 70%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 35%, #000 70%); }
+  @media (max-width: 760px) { .hero-bg { opacity: .55; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.3) 45%, transparent 75%); mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.3) 45%, transparent 75%); } .hero-bg circle { display: none; } }
   .eyebrow { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 18px; }
   .hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); letter-spacing: -0.01em; }
   .hero .role { font-size: 1.15rem; color: var(--muted); margin: 14px 0 28px; }
@@ -125,7 +129,7 @@
   @media (max-width: 560px) { .ev .tiles { grid-template-columns: 1fr; } }
   /* Research Program icon animations (always on) */
   .card.program { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-  .card.program:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(28, 34, 48, 0.08); border-color: #d6e5e2; }
+  .card.program:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(28, 34, 48, 0.08); border-color: #b9d4e6; }
   .icon svg { overflow: visible; }
   .an-virus { transform-origin: 24px 24px; animation: an-spin 8s linear infinite; }
   .an-virus .tip { transform-box: fill-box; transform-origin: center; animation: an-pulse 1.6s ease-in-out infinite; }
@@ -232,7 +236,7 @@
   ol.pubs .read::after { content: " ↗"; }
   ol.pubs .read:hover, ol.pubs .read:focus-visible { background: var(--accent); color: #fff; }
   .badge { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; }
-  .badge.hl { background: #fbeee6; color: var(--warm); }
+  .badge.hl { background: #fddbc7; color: var(--red); }
   .badge.st { background: var(--accent-soft); color: var(--accent); }
   .note { font-size: 0.85rem; color: var(--muted); margin-top: 20px; }
   /* Publications grouped by year */
@@ -265,6 +269,7 @@
   .cv-nav button { all: unset; cursor: pointer; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--ink); font-size: 1.1rem; transition: border-color 0.2s, opacity 0.2s; }
   .cv-nav button:hover, .cv-nav button:focus-visible { border-color: var(--accent); color: var(--accent); }
   .cv-nav button:disabled { opacity: 0.35; cursor: default; }
+  .cv-nav[hidden], .cv-dots[hidden] { display: none; }
   .cv-wrap { position: relative; }
   .cv-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 12px; width: 60px; background: linear-gradient(90deg, transparent, var(--paper)); pointer-events: none; transition: opacity 0.2s; }
   .cv-wrap.end::after { opacity: 0; }
@@ -349,15 +354,31 @@
 
   /* Two column misc */
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  #service .cols { grid-template-columns: 1fr; gap: 40px; }
   .plain { margin: 0; padding-left: 18px; }
   .plain li { margin-bottom: 6px; font-size: 0.95rem; }
   .ip h4 { margin: 0 0 2px; font-size: 1rem; font-weight: 600; }
   .ip .num { font-size: 0.85rem; color: var(--accent); font-weight: 500; }
   .ip p { margin: 6px 0 0; font-size: 0.93rem; color: var(--muted); }
-  .media-row { padding: 12px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; font-size: 0.94rem; }
-  .media-row:first-of-type { border-top: 0; }
-  .media-row b { font-weight: 600; }
-  .media-row span { color: var(--muted); }
+  .md-shot { aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(28, 34, 48, 0.10); display: flex; flex-direction: column; }
+  .md-bar { flex-shrink: 0; height: 22px; background: #eeebe5; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 5px; padding: 0 9px; }
+  .md-bar i { width: 7px; height: 7px; border-radius: 50%; background: #cfc9be; flex-shrink: 0; }
+  .md-bar i:nth-child(1) { background: #ec6a5e; } .md-bar i:nth-child(2) { background: #f4bf4f; } .md-bar i:nth-child(3) { background: #61c554; }
+  .md-bar span { margin-left: 8px; flex: 1; min-width: 0; max-width: 70%; background: #fff; border-radius: 4px; padding: 1px 8px; font-size: 9.5px; color: #8a8f99; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .md-hero .md-bar { height: 28px; } .md-hero .md-bar i { width: 9px; height: 9px; } .md-hero .md-bar span { font-size: 11px; padding: 2px 10px; }
+  .md-view { flex: 1; min-height: 0; position: relative; }
+  .md-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .md-view.ph { display: grid; place-items: center; background: linear-gradient(150deg, var(--c1), var(--c2)); color: rgba(255, 255, 255, 0.92); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; }
+  a.md-shot, .md-card a { transition: transform .2s; } a.md-shot:hover, .md-card a:hover .md-shot { transform: translateY(-3px); }
+  .md-out { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .md-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; margin: 28px 0 32px; }
+  .md-hero h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.3; margin: 6px 0 10px; }
+  .md-hero p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin: 0; }
+  .md-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .md-card > a { display: block; color: inherit; text-decoration: none; }
+  .md-card .md-out { margin-top: 12px; }
+  .md-card h4 { font-size: 0.88rem; font-weight: 600; line-height: 1.4; margin: 4px 0 0; }
+  @media (max-width: 860px) { .md-hero { grid-template-columns: 1fr; gap: 18px; } .md-grid { grid-template-columns: repeat(2, 1fr); } }
 
   footer { padding: 48px 0 64px; color: var(--muted); font-size: 0.9rem; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
@@ -374,7 +395,7 @@
     .tl .body { grid-column: 2; }
     .tl .when-inline { display: block; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
     ul.year-list { columns: 1; }
-    .cols, .media-row { grid-template-columns: 1fr; gap: 8px; }
+    .cols { grid-template-columns: 1fr; gap: 8px; }
     ol.pubs li, .yg ol.pubs li { grid-template-columns: 1fr; gap: 2px; }
     ul.aw-list { padding-left: 0; }
     .yg ol.pubs .yr { display: none; }
@@ -390,6 +411,70 @@
     section, header.hero { padding: 24px 0; }
     .hidden { display: block !important; }
   }
+
+  /* Featured publications (first pages) */
+  .cv-head.fp-head { margin-top: 32px; }
+  .fp-dots { margin-bottom: 14px; }
+  .scholar { display: flex; align-items: stretch; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .scholar .st { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; min-width: 110px; }
+  .scholar .st b { display: block; font: 600 1.5rem/1.1 var(--serif); color: var(--accent); }
+  .scholar .st span { font-size: 0.78rem; color: var(--muted); }
+  .scholar .st-link { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 0.88rem; font-weight: 500; transition: border-color 0.2s, color 0.2s; }
+  .scholar .st-link:hover, .scholar .st-link:focus-visible { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .scholar .st-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+  .scholar .st-key b { color: var(--ink); }
+  .fp-track { grid-auto-columns: 200px; }
+  .fp-card { scroll-snap-align: start; }
+  .fp-page { display: flex; flex-direction: column; aspect-ratio: 8.5 / 11; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 0; box-sizing: border-box; overflow: hidden; box-shadow: 0 6px 18px rgba(28,34,48,.10); transition: transform .25s, box-shadow .25s; color: var(--ink); }
+  .fp-page:hover, .fp-page:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(28,34,48,.18); text-decoration: none; }
+  .fp-page img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  @media (max-width: 760px) { .fp-track { grid-auto-columns: 46%; } }
+  @media (prefers-reduced-motion: reduce) { .fp-page { transition: none; } }
+  @media print { .fp-track { grid-template-columns: repeat(6, 1fr); } }
+
+  /* Presentation role filters and tags */
+  .talk-filters { margin: 20px 0 0; }
+  .role-tag { display: inline-block; font: 600 0.68rem var(--sans); letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-right: 8px; vertical-align: 2px; }
+  .role-tag.presenter { background: var(--accent-soft); color: var(--accent); }
+  .role-tag.coauthor { background: #ebeef2; color: var(--muted); }
+  .talk.hidden, .talk-years .yg.hidden { display: none; }
+  /* Academic service cards */
+  .as-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .as-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .as-h h4 { margin: 0; }
+  .as-ic { width: 34px; height: 34px; border-radius: 8px; background: var(--accent-soft); display: grid; place-items: center; flex: none; }
+  .as-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .as-cards .tag { margin-top: 8px; }
+  @media (max-width: 860px) { .as-cards { grid-template-columns: 1fr; } }
+  /* Memberships: logo + text cards */
+  .mb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mb-card { display: flex; align-items: center; gap: 14px; }
+  .mb-card h4 { font-size: 0.95rem; margin: 0 0 2px; }
+  .mb-logo { width: 72px; height: 72px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; overflow: hidden; color: var(--c); font: 700 0.7rem var(--sans); letter-spacing: 0.04em; }
+  .mb-logo img { width: 84%; height: 84%; object-fit: contain; }
+  .mb-logo.fill img { width: 100%; height: 100%; object-fit: cover; }
+  .mb-year { font-size: 0.8rem; color: var(--muted); }
+  @media (max-width: 860px) { .mb-grid { grid-template-columns: 1fr; } }
+  /* Community engagement gallery (photo tiles; gradient placeholders until photos arrive) */
+  .cv-head.ce-head { margin-top: 0; }
+  .cv-head.ce-head h3.sub { font-size: 0.8rem; color: var(--muted); }
+  .ce-track { grid-auto-columns: calc((100% - 64px) / 4); }
+  .ce-card { scroll-snap-align: start; }
+  .ce-photo { aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background: linear-gradient(150deg, var(--c1), var(--c2)); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(28, 34, 48, 0.12); }
+  .ce-photo svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+  .ce-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ce-date { font-size: 0.78rem; font-weight: 600; color: var(--accent); margin-top: 12px; }
+  .ce-card h4 { font-size: 0.98rem; margin: 4px 0 2px; }
+  .ce-org { font-size: 0.84rem; color: var(--muted); }
+  .ce-card p { font-size: 0.88rem; margin: 8px 0 0; }
+  @media (max-width: 860px) { .ce-track { grid-auto-columns: 46%; } }
+  @media (max-width: 560px) { .ce-track { grid-auto-columns: 78%; } }
+  @media print { .ce-track { grid-template-columns: repeat(4, 1fr); } }
+  /* Red accents: section underline, eyebrows, subheadings, timeline */
+  section h2::after { content: ""; display: block; width: 44px; height: 3px; background: var(--red); border-radius: 2px; margin-top: 12px; }
+  .eyebrow, h3.sub, .cv-head h3.sub, .cv-head.ce-head h3.sub { color: var(--red); }
+  .tl .node::after { border-color: var(--warm); }
+  .tl .node.current::after { background: var(--red); }
 </style>
 </head>
 <body>
@@ -405,13 +490,15 @@
       <li><a href="#patents">Patents</a></li>
       <li><a href="#awards">Awards</a></li>
       <li><a href="#talks">Talks</a></li>
-      <li><a href="#service">Service</a></li>
+      <li><a href="#service">Services</a></li>
+      <li><a href="#media">In the News</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <svg class="hero-bg" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g stroke="#fff" stroke-opacity=".6"><path d="M1927,190 1925,218 1930,246 1939,276 1952,308 1964,343 1973,380 1977,418 1973,457 1960,494 1938,529 1909,562 1872,591 1830,617 1784,640 1735,660 1684,678 1632,695 1578,710 1523,722 1466,733 1408,739 1349,742 1291,738 1233,729 1179,714 1129,692 1084,665 1046,634 1013,601 986,568 963,536 941,508 917,483 890,462 856,445 815,430 767,416 712,401 653,384 592,363 534,337 483,306 441,271 413,231 399,190 400,148 416,107 444,68 482,33 528,1 577,-26 627,-51 676,-73 723,-94 767,-113 809,-133 849,-152 889,-171 929,-189 971,-206 1014,-220 1059,-232 1106,-241 1153,-248 1201,-252 1248,-255 1296,-257 1344,-261 1393,-265 1444,-271 1498,-278 1556,-286 1618,-293 1683,-297 1751,-298 1818,-292 1882,-280 1940,-260 1989,-233 2027,-198 2052,-158 2063,-114 2062,-68 2049,-22 2029,21 2004,62 1978,99 1955,132 1938,162Z" fill="#4393c3" fill-opacity="0.10"/><path d="M1909,190 1904,217 1903,244 1906,271 1910,301 1914,331 1914,363 1910,395 1901,427 1885,458 1863,488 1836,516 1804,542 1769,566 1732,589 1692,612 1651,633 1607,654 1561,674 1512,693 1460,708 1405,719 1349,724 1292,723 1236,715 1183,699 1134,677 1092,649 1057,616 1028,582 1005,547 985,514 968,485 949,460 926,439 898,421 863,407 821,394 773,380 720,365 667,345 615,322 569,294 531,262 504,227 490,190 487,152 497,114 517,78 546,45 580,14 618,-14 657,-40 697,-65 736,-87 775,-109 815,-129 854,-148 895,-165 938,-180 982,-192 1028,-201 1075,-206 1122,-208 1168,-208 1213,-206 1257,-204 1299,-203 1341,-204 1384,-208 1429,-215 1478,-224 1531,-234 1588,-244 1650,-252 1714,-257 1779,-255 1842,-247 1899,-230 1948,-206 1986,-175 2012,-139 2025,-98 2026,-56 2017,-13 2001,28 1980,66 1957,101 1937,133 1920,163Z" fill="#6eaed2" fill-opacity="0.11"/><path d="M1895,190 1888,216 1883,242 1880,268 1877,294 1872,321 1864,348 1852,375 1836,401 1817,426 1794,450 1768,473 1740,495 1711,517 1680,539 1649,563 1616,586 1580,610 1541,634 1498,656 1451,675 1400,690 1347,698 1293,700 1239,693 1188,679 1142,657 1102,629 1068,598 1041,563 1021,529 1004,497 989,467 973,442 954,421 931,404 901,389 866,376 825,362 781,347 736,329 693,308 654,283 622,254 598,223 585,190 580,156 585,122 598,90 617,58 640,28 667,-0 695,-27 725,-53 757,-78 790,-101 825,-123 863,-142 904,-158 948,-171 994,-180 1041,-184 1089,-184 1136,-181 1181,-175 1223,-168 1263,-162 1301,-158 1339,-156 1376,-159 1416,-165 1459,-174 1507,-185 1559,-197 1616,-207 1676,-213 1736,-214 1795,-208 1850,-195 1897,-174 1935,-147 1961,-115 1977,-78 1982,-40 1978,-2 1967,36 1952,71 1935,104 1919,135 1906,163Z" fill="#97c7df" fill-opacity="0.12"/><path d="M1881,190 1873,215 1866,240 1858,265 1848,289 1836,313 1820,336 1802,357 1780,378 1757,397 1732,416 1707,434 1681,452 1657,472 1632,492 1607,515 1581,539 1552,565 1519,590 1482,615 1440,636 1394,653 1345,664 1294,668 1244,663 1196,651 1152,631 1113,606 1081,576 1056,544 1036,512 1020,481 1006,453 992,428 975,408 955,390 931,375 902,361 869,347 834,332 798,314 764,294 734,271 709,246 691,219 679,190 675,161 676,131 683,101 693,72 707,44 723,16 741,-11 762,-38 785,-64 812,-89 842,-112 878,-131 917,-147 960,-159 1006,-165 1054,-167 1102,-163 1148,-157 1191,-147 1232,-137 1269,-128 1303,-121 1336,-117 1369,-118 1404,-122 1442,-131 1485,-141 1531,-152 1582,-162 1636,-168 1691,-170 1745,-166 1795,-155 1839,-138 1876,-115 1903,-87 1921,-55 1930,-22 1931,12 1927,46 1919,78 1909,108 1899,137 1889,164Z" fill="#b9d9e9" fill-opacity="0.12"/><path d="M1862,190 1856,214 1847,238 1836,262 1821,284 1803,305 1782,324 1758,342 1732,358 1705,373 1679,387 1653,400 1630,415 1608,431 1588,450 1568,471 1547,494 1523,519 1496,545 1465,570 1429,592 1388,610 1343,623 1297,628 1250,626 1205,616 1164,599 1128,577 1097,551 1072,523 1052,494 1036,466 1021,440 1007,417 992,397 975,379 955,364 931,349 906,334 880,318 854,301 829,282 808,261 791,239 779,215 770,190 766,165 766,139 768,113 772,87 777,61 784,34 794,7 806,-20 822,-47 842,-72 868,-96 899,-116 936,-131 977,-142 1022,-148 1068,-148 1114,-143 1159,-134 1201,-123 1239,-111 1273,-100 1305,-91 1335,-86 1364,-84 1395,-87 1428,-93 1465,-102 1506,-111 1551,-119 1598,-125 1646,-126 1694,-123 1738,-114 1778,-99 1811,-80 1838,-56 1857,-30 1870,-1 1877,28 1880,57 1879,85 1876,113 1872,139 1868,165Z" fill="#d7e8f1" fill-opacity="0.13"/><path d="M1837,190 1832,213 1824,236 1811,258 1794,279 1772,298 1747,314 1719,329 1690,341 1661,352 1633,362 1608,372 1586,383 1566,396 1549,412 1532,431 1515,452 1496,475 1474,500 1447,524 1416,545 1380,563 1341,576 1299,582 1257,582 1216,575 1178,561 1144,543 1115,522 1091,498 1070,473 1053,449 1038,426 1023,406 1008,387 992,370 975,354 957,338 938,323 919,307 902,289 887,271 875,252 865,232 859,211 854,190 852,169 851,147 850,125 849,102 848,78 849,53 851,27 856,1 866,-26 880,-51 901,-74 928,-94 961,-110 999,-121 1041,-126 1085,-126 1128,-120 1170,-111 1209,-100 1245,-88 1277,-76 1306,-67 1333,-60 1360,-57 1387,-58 1416,-62 1448,-68 1483,-74 1521,-80 1561,-83 1602,-84 1643,-80 1681,-72 1715,-59 1745,-43 1770,-24 1790,-2 1806,21 1817,45 1826,70 1832,94 1836,118 1838,142 1839,166Z" fill="#ebf1f5" fill-opacity="0.14"/><path d="M1803,190 1801,212 1793,233 1780,254 1762,273 1739,290 1712,304 1683,316 1652,326 1623,334 1595,341 1570,348 1549,356 1531,367 1516,380 1501,395 1487,414 1471,435 1452,456 1430,477 1403,497 1372,513 1338,525 1302,532 1265,533 1229,528 1195,519 1164,505 1136,488 1112,469 1091,449 1073,430 1056,411 1040,393 1025,376 1010,360 995,344 981,329 967,313 955,296 946,279 938,262 933,244 931,226 930,208 930,190 929,172 928,154 926,135 922,115 918,94 914,72 911,48 911,23 916,-2 926,-26 942,-49 964,-68 993,-84 1027,-94 1065,-99 1104,-99 1144,-95 1182,-87 1218,-77 1251,-66 1281,-55 1307,-46 1332,-39 1356,-35 1380,-34 1406,-36 1434,-38 1463,-42 1495,-44 1528,-45 1561,-44 1594,-39 1625,-31 1654,-21 1679,-7 1702,9 1722,26 1739,44 1753,64 1766,84 1778,104 1788,125 1796,146 1801,168Z" fill="#f8f1ec" fill-opacity="0.15"/><path d="M1760,190 1760,210 1754,230 1742,249 1725,266 1702,281 1676,294 1647,304 1617,312 1589,318 1562,323 1538,328 1518,334 1501,342 1487,352 1474,365 1462,380 1448,397 1432,415 1413,433 1390,449 1364,463 1335,474 1305,480 1273,482 1242,479 1212,472 1184,463 1159,450 1136,437 1115,422 1096,407 1078,392 1062,378 1046,363 1031,348 1018,334 1006,318 996,302 990,286 986,270 984,253 986,236 988,220 992,205 995,190 997,175 997,160 995,145 990,128 984,110 978,90 972,69 969,47 970,24 976,1 988,-19 1007,-37 1031,-52 1060,-62 1092,-68 1127,-69 1162,-66 1196,-60 1228,-52 1257,-43 1284,-34 1308,-26 1331,-20 1353,-15 1375,-13 1397,-13 1421,-13 1445,-13 1471,-12 1497,-11 1523,-7 1549,-2 1573,6 1596,16 1617,27 1636,40 1654,53 1671,68 1688,83 1704,99 1719,115 1733,133 1745,151 1754,170Z" fill="#fce1d2" fill-opacity="0.15"/><path d="M1707,190 1709,208 1706,225 1696,242 1681,258 1661,271 1636,282 1610,291 1583,297 1556,302 1532,306 1510,310 1492,315 1476,321 1463,329 1451,338 1440,350 1427,364 1413,378 1397,391 1378,404 1356,415 1332,423 1307,428 1281,430 1256,429 1230,425 1206,419 1184,411 1162,402 1142,392 1123,381 1105,370 1087,359 1071,347 1057,334 1045,321 1035,306 1028,291 1025,276 1025,260 1028,245 1033,230 1039,216 1046,203 1052,190 1056,178 1057,166 1055,153 1051,140 1045,125 1038,108 1032,90 1027,70 1026,50 1030,31 1039,13 1053,-4 1073,-17 1097,-27 1123,-33 1152,-35 1182,-34 1211,-30 1238,-24 1264,-18 1288,-11 1310,-5 1330,-0 1350,4 1369,7 1389,9 1409,11 1429,13 1449,16 1470,21 1489,26 1508,33 1526,41 1543,49 1559,59 1575,69 1591,79 1607,90 1623,102 1640,114 1657,127 1674,141 1688,156 1700,173Z" fill="#facab2" fill-opacity="0.16"/><path d="M1647,190 1651,205 1649,220 1642,235 1630,248 1613,260 1592,269 1570,277 1547,283 1524,287 1503,290 1484,294 1468,297 1453,302 1441,308 1430,315 1420,324 1408,333 1396,343 1382,353 1366,362 1349,369 1330,375 1310,379 1289,380 1269,380 1248,378 1228,374 1209,370 1190,364 1171,358 1153,352 1135,345 1118,336 1103,327 1089,317 1078,305 1069,293 1064,279 1063,265 1065,251 1070,237 1077,224 1085,212 1094,200 1101,190 1106,180 1108,171 1108,161 1105,150 1100,138 1094,124 1088,109 1084,93 1082,77 1085,61 1091,46 1102,32 1117,20 1136,12 1157,6 1180,3 1204,2 1227,4 1250,6 1272,10 1292,14 1311,18 1329,22 1347,25 1364,28 1381,31 1397,35 1414,39 1429,44 1444,49 1458,56 1471,63 1484,71 1496,79 1507,87 1519,95 1532,103 1546,111 1562,120 1578,129 1595,138 1611,150 1626,162 1638,175Z" fill="#f5ad8d" fill-opacity="0.17"/><path d="M1582,190 1586,202 1586,214 1581,226 1572,237 1559,247 1544,255 1526,262 1508,267 1490,271 1473,274 1457,277 1444,280 1432,283 1421,288 1411,293 1401,299 1391,305 1380,311 1369,317 1356,323 1342,327 1328,331 1312,333 1297,333 1281,333 1266,332 1250,331 1234,329 1218,327 1202,324 1186,320 1170,316 1154,311 1140,304 1127,296 1117,287 1110,276 1106,265 1105,253 1108,240 1113,229 1121,218 1129,208 1138,198 1145,190 1150,182 1153,175 1154,167 1152,159 1149,149 1144,139 1140,128 1137,115 1136,103 1138,90 1143,78 1151,67 1163,58 1177,51 1192,46 1210,42 1227,40 1245,40 1263,40 1280,42 1296,43 1312,45 1328,47 1343,49 1357,52 1371,55 1385,59 1398,64 1410,70 1420,76 1430,83 1438,91 1446,98 1454,105 1462,112 1470,119 1480,125 1491,130 1504,136 1518,143 1533,150 1548,158 1562,168 1573,178Z" fill="#e88a6e" fill-opacity="0.18"/><path d="M1514,190 1518,199 1519,208 1516,217 1510,226 1501,233 1490,240 1478,245 1465,249 1452,253 1440,256 1428,258 1418,261 1408,264 1400,267 1391,271 1383,274 1374,278 1365,281 1356,285 1346,287 1336,289 1325,290 1315,291 1304,291 1293,291 1282,291 1270,290 1258,290 1246,289 1233,289 1220,287 1206,285 1193,282 1181,278 1171,272 1162,265 1156,257 1153,248 1153,239 1155,229 1160,220 1166,211 1173,204 1180,196 1186,190 1191,184 1194,178 1196,173 1195,167 1193,160 1191,152 1189,144 1187,136 1187,127 1189,118 1193,110 1199,102 1207,95 1216,90 1227,85 1239,82 1252,79 1264,78 1277,77 1289,76 1302,76 1314,76 1326,77 1338,78 1350,80 1361,83 1371,87 1381,91 1389,97 1397,103 1403,110 1408,116 1413,123 1417,129 1422,134 1427,139 1434,143 1442,148 1452,152 1463,156 1474,161 1486,167 1497,174 1507,181Z" fill="#d86551" fill-opacity="0.18"/><path d="M1446,190 1449,196 1450,202 1449,208 1446,214 1441,219 1434,223 1427,227 1419,231 1411,233 1404,236 1396,238 1389,240 1383,243 1376,245 1370,247 1364,249 1357,251 1351,252 1344,253 1337,254 1330,254 1323,254 1317,254 1310,253 1303,253 1296,253 1289,253 1281,253 1272,254 1264,254 1254,254 1245,253 1235,252 1226,249 1219,246 1212,241 1208,236 1205,230 1205,223 1206,217 1209,211 1214,205 1218,199 1223,194 1228,190 1231,186 1234,182 1235,178 1236,174 1235,170 1235,165 1234,160 1234,155 1235,149 1236,144 1239,139 1243,134 1248,130 1254,126 1261,123 1268,120 1276,118 1283,116 1291,115 1299,113 1307,112 1316,111 1324,111 1333,111 1341,113 1349,115 1356,117 1363,121 1368,125 1373,130 1376,135 1379,141 1381,145 1384,150 1386,154 1389,157 1393,160 1398,163 1404,165 1412,168 1419,171 1427,175 1435,179 1441,184Z" fill="#c53f3d" fill-opacity="0.19"/><path d="M1381,190 1382,193 1383,196 1383,199 1381,202 1379,204 1377,207 1374,209 1370,211 1367,212 1363,214 1360,215 1357,217 1353,218 1350,219 1347,220 1343,221 1340,222 1336,222 1332,222 1329,222 1325,221 1322,221 1318,220 1315,220 1312,220 1309,220 1305,220 1301,220 1297,221 1293,221 1288,221 1283,221 1278,221 1273,219 1269,218 1266,216 1263,213 1262,210 1261,207 1262,204 1263,201 1265,198 1267,195 1270,192 1272,190 1274,188 1275,186 1276,184 1276,182 1277,180 1277,177 1277,175 1278,173 1279,170 1280,168 1282,166 1284,164 1286,162 1289,160 1292,158 1295,157 1299,155 1302,154 1306,153 1310,152 1314,150 1318,150 1322,149 1327,149 1331,149 1335,150 1339,152 1342,154 1345,156 1347,159 1349,162 1350,165 1351,167 1352,170 1353,172 1354,174 1356,175 1358,177 1361,178 1364,179 1368,181 1372,183 1375,185 1379,187Z" fill="#b2182b" fill-opacity="0.20"/></g><circle cx="1320" cy="190" r="5" fill="#fff"/></svg>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-text">
@@ -465,7 +552,7 @@
       </svg></div>
         <div>
           <h4>N-of-1 Health Optimization</h4>
-          <p>Leading the first-in-kind DELTA trial, a digital longevity trial that derives resilience-driven insights from longitudinal biomarker data.</p>
+          <p>Leading the first-of-its-kind DELTA trial, a digital longevity trial that derives resilience-driven insights from longitudinal biomarker data.</p>
           <span class="tag">Longevity</span><span class="tag">Digital health</span><span class="tag">Aging</span>
         </div>
       </div>
@@ -488,7 +575,7 @@
         <polyline class="an-wave" points="15,22 18,22 20,17 23,27 25.5,20 27.5,22 30.5,22"/>
       </svg></div>
         <div>
-          <h4>Resilience-informed Mental Healthcare</h4>
+          <h4>Resilience-Informed Mental Healthcare</h4>
           <p>Personalizing mental healthcare with resilience-informed digital markers that guide care decisions.</p>
           <span class="tag">Mental health</span><span class="tag">Resilience</span><span class="tag">Digital biomarkers</span>
         </div>
@@ -541,7 +628,7 @@
         <div>
           <h4>Digital Therapeutics</h4>
           <p>Personalized cognitive training trials.</p>
-          <span class="tag">Cognition</span><span class="tag">Multi-tasking</span>
+          <span class="tag">Cognition</span><span class="tag">Multitasking</span>
         </div>
       </div>
     </div>
@@ -579,7 +666,7 @@
         <ul class="honors">
           <li>UCLA Alumni Scholar</li>
           <li>UCLA Phi Kappa Psi Freshman Scholarship</li>
-          <li>The Kenny &amp; Yang Family Memorial Scholarship</li>
+          <li>The Kenny Yang &amp; Family Memorial Scholarship</li>
         </ul>
         </div>
       </div>
@@ -607,7 +694,7 @@
           <div class="more-inner">
           <div class="advisor">Advisor: Prof. Dean Ho</div>
           <ul>
-            <li>Leading AI-driven digital medicine research across IDentif.AI, N-of-1 health optimization, DELTA trials, and more (see <a href="#research">Research Programs</a>).</li>
+            <li>Leading AI-driven digital medicine research across IDentif.AI, N-of-1 health optimization, the DELTA trial, and more (see <a href="#research">Research Programs</a>).</li>
           </ul>
           </div>
           </div>
@@ -848,8 +935,54 @@
 <section id="publications">
   <div class="wrap">
     <h2>Publications</h2>
-    <p class="section-intro"><a href="https://scholar.google.com/citations?user=69vyEY0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> h-index 15, 823 citations · * co-first authors · # co-corresponding authors</p>
 
+    <div class="cv-head fp-head">
+      <h3 class="sub">Featured publications</h3>
+      <div class="cv-nav" id="fpNav"><button type="button" id="fpPrev" aria-label="Previous publications">‹</button><button type="button" id="fpNext" aria-label="Next publications">›</button></div>
+    </div>
+    <div class="cv-wrap" id="fpWrap">
+      <ul class="cv-track fp-track" id="fpTrack" aria-label="Featured publications">
+        <li class="fp-card">
+          <a class="fp-page img" href="https://doi.org/10.1371/journal.pone.0354234" target="_blank" rel="noopener" aria-label="DELTA: Strengthening Human Biological Resilience with an N=1 Digital Health and Dynamic Biomarker Protocol, PLOS One 2026"><img src="images/papers/plos-one-2026.jpg" alt="First page of DELTA: Strengthening human biological resilience with an N=1 digital health and dynamic biomarker protocol, PLOS One 2026" loading="lazy" width="700" height="906"></a>
+          <div class="cv-j">PLOS One</div>
+          <div class="cv-v">2026</div>
+        </li>
+        <li class="fp-card">
+          <a class="fp-page img" href="https://www.science.org/doi/10.1126/sciadv.adu2695" target="_blank" rel="noopener" aria-label="Determining Sex Differences in Aortic Valve Myofibroblast Responses to Drug Combinations Identified using a Digital Medicine Platform, Science Advances 2025"><img src="images/papers/science-advances-2025.jpg" alt="First page of Determining sex differences in aortic valve myofibroblast responses to drug combinations identified using a digital medicine platform, Science Advances 2025" loading="lazy" width="700" height="891"></a>
+          <div class="cv-j">Science Advances</div>
+          <div class="cv-v">2025</div>
+        </li>
+        <li class="fp-card">
+          <a class="fp-page img" href="https://doi.org/10.1038/s41514-025-00211-6" target="_blank" rel="noopener" aria-label="Optimizing Metabolic Health with Digital Twins, npj Aging 2025"><img src="images/papers/npj-aging-2025.jpg" alt="First page of Optimizing metabolic health with digital twins, npj Aging 2025" loading="lazy" width="700" height="930"></a>
+          <div class="cv-j">npj Aging</div>
+          <div class="cv-v">2025</div>
+        </li>
+        <li class="fp-card">
+          <a class="fp-page img" href="https://doi.org/10.1002/adhm.202402727" target="_blank" rel="noopener" aria-label="3D Bioprinting and Artificial Intelligence-assisted Biofabrication of Personalized Oral Soft Tissue Constructs, Advanced Healthcare Materials 2024"><img src="images/papers/adv-healthcare-materials-2024.jpg" alt="First page of 3D bioprinting and artificial intelligence-assisted biofabrication of personalized oral soft tissue constructs, Advanced Healthcare Materials 2024" loading="lazy" width="700" height="920"></a>
+          <div class="cv-j">Advanced Healthcare Materials</div>
+          <div class="cv-v">2024</div>
+        </li>
+        <li class="fp-card">
+          <a class="fp-page img" href="https://doi.org/10.1021/acsnano.2c06366" target="_blank" rel="noopener" aria-label="IDentif.AI-Omicron: Harnessing an AI-Derived and Disease-Agnostic Platform to Pinpoint Combinatorial Therapies, ACS Nano 2022"><img src="images/papers/acs-nano-2022.jpg" alt="First page of IDentif.AI-Omicron: Harnessing an AI-derived and disease-agnostic platform to pinpoint combinatorial therapies for clinically actionable anti-SARS-CoV-2 intervention, ACS Nano 2022" loading="lazy" width="700" height="923"></a>
+          <div class="cv-j">ACS Nano</div>
+          <div class="cv-v">2022</div>
+        </li>
+        <li class="fp-card">
+          <a class="fp-page img" href="https://doi.org/10.1002/adtp.201800104" target="_blank" rel="noopener" aria-label="Modulating BET Bromodomain Inhibitor ZEN-3694 and Enzalutamide Combination Dosing in a Metastatic Prostate Cancer Patient Using CURATE.AI, Advanced Therapeutics 2018"><img src="images/papers/adv-therapeutics-2018.jpg" alt="First page of Modulating BET bromodomain inhibitor ZEN-3694 and enzalutamide combination dosing in a metastatic prostate cancer patient using CURATE.AI, an artificial intelligence platform, Advanced Therapeutics 2018" loading="lazy" width="700" height="920"></a>
+          <div class="cv-j">Advanced Therapeutics</div>
+          <div class="cv-v">2018</div>
+        </li>
+      </ul>
+    </div>
+    <div class="cv-dots fp-dots" id="fpDots" aria-hidden="true"></div>
+
+    <div class="scholar">
+      <a class="st st-link" href="https://scholar.google.com/citations?user=69vyEY0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>View on Google Scholar →</a>
+      <div class="st"><b>15</b><span>h-index</span></div>
+      <div class="st"><b>823</b><span>Citations</span></div>
+      <div class="st st-key"><b>*</b><span>Co-first authors</span></div>
+      <div class="st st-key"><b>#</b><span>Co-corresponding authors</span></div>
+    </div>
     <div class="pub-bar">
     <div class="filters" role="group" aria-label="Filter publications">
       <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -922,7 +1055,7 @@
           <li data-type="journal first corresponding"><span class="yr">2024</span><div>
             <span class="title">N-of-1 Health Optimization: Digital Monitoring of Biomarker Dynamics to Gamify Adherence to Metabolic Switching</span>
             <span class="authors"><b>Wang P</b><sup>*#</sup>, Tadeo X<sup>*#</sup>, Chew HJ, Sapanel Y, Ong YH, Leung N, Chow EK, Ho D<sup>#</sup></span>
-            <span class="venue">PNAS Nexus</span> <span class="badge hl">Human trial</span></div><a class="read" href="https://doi.org/10.1093/pnasnexus/pgae214" target="_blank" rel="noopener">Read</a></li>
+            <span class="venue">PNAS Nexus</span></div><a class="read" href="https://doi.org/10.1093/pnasnexus/pgae214" target="_blank" rel="noopener">Read</a></li>
           <li data-type="journal first"><span class="yr">2024</span><div>
             <span class="title">N-of-1 Medicine</span>
             <span class="authors"><b>Wang P</b>, Leong QY, Lau NY, Ng WY, Kwek SP, Tan L, Song SW, You K, Chong LM, Zhuang I, Ong YH, Foo N, Tadeo X, Kumar KS, Vijayakumar S, Sapanel Y, Raczkowska MN, Remus A, Blasiak A, Ho D<sup>#</sup></span>
@@ -1018,7 +1151,7 @@
 
     <div class="cv-head">
       <h3 class="sub">Journal covers</h3>
-      <div class="cv-nav"><button type="button" id="cvPrev" aria-label="Previous covers">‹</button><button type="button" id="cvNext" aria-label="Next covers">›</button></div>
+      <div class="cv-nav" id="cvNav"><button type="button" id="cvPrev" aria-label="Previous covers">‹</button><button type="button" id="cvNext" aria-label="Next covers">›</button></div>
     </div>
     <div class="cv-wrap" id="cvWrap">
       <ul class="cv-track" id="cvTrack" aria-label="Journal covers">
@@ -1061,12 +1194,12 @@
       <div class="card ip" tabindex="0">
         <span class="num">PCT/SG2025/050706</span>
         <h4>System and Method for Digital Twin-Based Metabolic Health Optimization Using Longitudinal Biomarker and Digital Resilience Analytics</h4>
-        <div class="ip-more"><div><p>A digital twin for metabolic health optimization based on longitudinal monitoring of metabolic flexibility score (MFS), with functional digital resilience biomarkers.</p></div></div>
+        <div class="ip-more"><div><p>A digital twin for metabolic health optimization based on longitudinal monitoring of a metabolic flexibility score (MFS), with functional digital resilience biomarkers.</p></div></div>
       </div>
       <div class="card ip" tabindex="0">
         <span class="num">WO 2025/170538 A1</span>
         <h4>Methods for Optimizing a Health Plan</h4>
-        <div class="ip-more"><div><p>A computer-implemented method for optimizing a health plan to promote health, fitness and/or weight loss.</p></div></div>
+        <div class="ip-more"><div><p>A computer-implemented method for optimizing a health plan to promote health, fitness, and/or weight loss.</p></div></div>
       </div>
       <div class="card ip" tabindex="0">
         <span class="num">SG 11202402533X</span>
@@ -1152,19 +1285,21 @@
         </ul>
       </details>
       <details class="yg" data-default-open="0">
-        <summary><span class="y">2019</span><span class="c">4 awards</span><span class="chev" aria-hidden="true">›</span></summary>
+        <summary><span class="y">2019</span><span class="c">5 awards</span><span class="chev" aria-hidden="true">›</span></summary>
         <ul class="aw-list">
           <li>SLAS 2020 Tony B. Academic Travel Award</li>
+          <li>Edie and Lew Wasserman Scholarship</li>
           <li>American Transplant Congress Poster of Distinction</li>
           <li>APIA Scholar / Wells Fargo Foundation Scholarship</li>
           <li>CESASC Scholar &amp; Edison STEM Scholar</li>
         </ul>
       </details>
       <details class="yg" data-default-open="0">
-        <summary><span class="y">2018</span><span class="c">3 awards</span><span class="chev" aria-hidden="true">›</span></summary>
+        <summary><span class="y">2018</span><span class="c">4 awards</span><span class="chev" aria-hidden="true">›</span></summary>
         <ul class="aw-list">
           <li>True Bruin Distinguished Senior Finalist</li>
           <li>SLAS 2019 Tony B. Academic Travel Award</li>
+          <li>Edie and Lew Wasserman Scholarship</li>
           <li>UCLA Samueli Engineering Research Scholar</li>
         </ul>
       </details>
@@ -1177,9 +1312,9 @@
       <details class="yg" data-default-open="0">
         <summary><span class="y">2016</span><span class="c">6 awards</span><span class="chev" aria-hidden="true">›</span></summary>
         <ul class="aw-list">
-          <li>Edie and Lew Wasserman Scholarship (3×, 2016–2019)</li>
+          <li>Edie and Lew Wasserman Scholarship</li>
           <li>APIASF Scholar / Southern California Edison STEM Scholarship</li>
-          <li>Phi Kappa Psi Freshman Scholarships</li>
+          <li>Phi Kappa Psi Freshman Scholarship</li>
           <li>The Kenny Yang &amp; Family Memorial Scholarship</li>
           <li>UCLA Alumni Scholar</li>
           <li>Valedictorian, Class of 2016</li>
@@ -1200,108 +1335,116 @@
       <p>Lorong AI, Ministry of Digital Development and Information (MDDI): AI × Healthcare · Lorong AI @ One-North, Singapore</p></div></div>
     <div class="talk"><div class="when">Oct 8–11, 2025</div><div>
       <h4>Harnessing an AI-derived Digital Medicine Platform to Address Healthcare Challenges</h4>
-      <p>ACS Global Scientific Conference (Invited Lecture) · IIT Bombay, Mumbai, India</p></div></div>
+      <p>ACS Global Scientific Conference · IIT Bombay, Mumbai, India</p></div></div>
     <div class="talk"><div class="when">Jul 8–11, 2025</div><div>
       <h4>Flash Optimization of Drug Combinations for <em>Acinetobacter baumannii</em> with IDentif.AI-AMR</h4>
-      <p>AI4X 2025 International Conference (Keynote) · Singapore</p></div></div>
+      <p>AI4X 2025 International Conference · Singapore</p></div></div>
     <div class="talk"><div class="when">Jul 22–26, 2024</div><div>
       <h4>The Potential of AI in Improving Programme Performance</h4>
-      <p>25th International AIDS Conference (Keynote) · Munich, Germany</p></div></div>
+      <p>25th International AIDS Conference · Munich, Germany</p></div></div>
 
     <details class="more-talks">
       <summary><span class="mt-open">Show all other presentations</span><span class="mt-close">Hide other presentations</span></summary>
+      <div class="filters talk-filters" role="group" aria-label="Filter presentations">
+        <button type="button" data-role="all" aria-pressed="true">All</button>
+        <button type="button" data-role="presenter" aria-pressed="false">Presenter</button>
+        <button type="button" data-role="coauthor" aria-pressed="false">Co-author</button>
+      </div>
       <div class="talk-years">
-        <details class="yg" open>
+        <details class="yg" data-default-open="1" open>
           <summary><span class="y">2026</span><span class="c">1 presentation</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Apr 10–12, 2026</div><div>
-            <h4>TORQ: Trajectory-based Optimization of Resilience Quotients</h4>
+          <div class="talk" data-role="presenter"><div class="when">Apr 10–12, 2026</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>TORQ: Trajectory-based Optimization of Resilience Quotients</h4>
             <p>Global Consortium of Innovation and Engineering in Medicine 2026 · Taipei, Taiwan · <span class="award">Grand Challenge Pitch Semifinalist</span></p></div></div>
         </details>
-        <details class="yg" open>
+        <details class="yg" data-default-open="1" open>
           <summary><span class="y">2025</span><span class="c">3 presentations</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Jul 8–11, 2025</div><div>
-            <h4>A GPT-enabled Platform for Dynamic Health Tracking and Data-driven Intervention Adherence</h4>
+          <div class="talk" data-role="presenter"><div class="when">Jul 8–11, 2025</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>A GPT-enabled Platform for Dynamic Health Tracking and Data-driven Intervention Adherence</h4>
             <p>AI4X 2025 International Conference · Singapore · <span class="award">3rd Prize, Poster Competition</span></p></div></div>
-          <div class="talk"><div class="when">Apr 16, 2025</div><div>
-            <h4>IDentif.AI Platform Innovates Drug Combination Therapies and Enables Extensive Community of Practice to Address Public Health Challenges</h4>
+          <div class="talk" data-role="presenter"><div class="when">Apr 16, 2025</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>IDentif.AI Platform Innovates Drug Combination Therapies and Enables Extensive Community of Practice to Address Public Health Challenges</h4>
             <p>UNESCO-IITE Webinar: Community Based Learning in Universities · Online</p></div></div>
-          <div class="talk"><div class="when">Apr 6–8, 2025</div><div>
-            <h4>Delegate representing NUS Yong Loo Lin School of Medicine</h4>
+          <div class="talk" data-role="presenter"><div class="when">Apr 6–8, 2025</div><div>
+            <h4><span class="role-tag presenter">Delegate</span>Delegate representing NUS Yong Loo Lin School of Medicine</h4>
             <p>Global Consortium of Innovation and Engineering in Medicine 2025 · UIUC, Champaign, IL, USA</p></div></div>
         </details>
         <details class="yg">
           <summary><span class="y">2024</span><span class="c">3 presentations</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Dec 9–12, 2024</div><div>
-            <h4>Addressing Antimicrobial Resistance with Artificial Intelligence-enabled Optimization of Drug Combinations</h4>
-            <p>International Conference on Biomedical Engineering 2024 (co-author) · NUS, Singapore</p></div></div>
-          <div class="talk"><div class="when">Aug 27, 2024</div><div>
-            <h4>Radiation Therapy with Phenotypic Medicine: Towards N-of-1 Personalization</h4>
+          <div class="talk" data-role="coauthor"><div class="when">Dec 9–12, 2024</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>Addressing Antimicrobial Resistance with Artificial Intelligence-enabled Optimization of Drug Combinations</h4>
+            <p>International Conference on Biomedical Engineering 2024 · NUS, Singapore</p></div></div>
+          <div class="talk" data-role="presenter"><div class="when">Aug 27, 2024</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>Radiation Therapy with Phenotypic Medicine: Towards N-of-1 Personalization</h4>
             <p>Springer Nature Oncology Portfolio Webinar Series · Online</p></div></div>
-          <div class="talk"><div class="when">Feb 3–7, 2024</div><div>
-            <h4>Address Infections by Multi-drug Resistant Bacteria with Artificial Intelligence-empowered Combination Therapies</h4>
-            <p>SLAS 2024 (co-author) · Boston, MA, USA</p></div></div>
+          <div class="talk" data-role="coauthor"><div class="when">Feb 3–7, 2024</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>Address Infections by Multi-drug Resistant Bacteria with Artificial Intelligence-empowered Combination Therapies</h4>
+            <p>SLAS 2024 · Boston, MA, USA</p></div></div>
         </details>
         <details class="yg">
           <summary><span class="y">2023</span><span class="c">1 presentation</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Feb 25 – Mar 1, 2023</div><div>
-            <h4>Harnessing WisDM Green, an AI-derived Platform, to Design and Prioritize Compound Combinations for Plant Yield Enhancement</h4>
+          <div class="talk" data-role="presenter"><div class="when">Feb 25 – Mar 1, 2023</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>Harnessing WisDM Green, an AI-derived Platform, to Design and Prioritize Compound Combinations for Plant Yield Enhancement</h4>
             <p>SLAS 2023 · San Diego, CA, USA · <span class="award">SLAS Tony B. Scholar</span></p></div></div>
         </details>
         <details class="yg">
           <summary><span class="y">2022</span><span class="c">1 presentation</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Dec 9, 2022</div><div>
-            <h4>Bleomycin/Meropenem identified by AI to be Broadly Effective against Multi-drug Resistant and Carbapenem-resistant Enterobacteriaceae bacteria</h4>
+          <div class="talk" data-role="presenter"><div class="when">Dec 9, 2022</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>Bleomycin/Meropenem identified by AI to be Broadly Effective against Multi-drug Resistant and Carbapenem-resistant Enterobacteriaceae bacteria</h4>
             <p>Singapore Healthcare Engineering Forum 2022 · NUS · <span class="award">1st Place Poster</span></p></div></div>
         </details>
         <details class="yg">
           <summary><span class="y">2021</span><span class="c">2 presentations</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Oct 30 – Nov 3, 2021</div><div>
-            <h4>IDentif.AI: Rapidly Optimizing COVID-19 Combination Therapy with AI</h4>
+          <div class="talk" data-role="presenter"><div class="when">Oct 30 – Nov 3, 2021</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>IDentif.AI: Rapidly Optimizing COVID-19 Combination Therapy with AI</h4>
             <p>World Laureates Forum 2021 · Shanghai, China · <span class="award">WLF Young Investigator</span></p></div></div>
-          <div class="talk"><div class="when">Feb 25–27, 2021</div><div>
-            <h4>Personalized Tacrolimus Dosing in Liver Transplant Immunosuppression using CURATE.AI Dosing Optimization Platform</h4>
-            <p>Cutting Edge of Transplantation 2021 (co-author) · Online</p></div></div>
+          <div class="talk" data-role="coauthor"><div class="when">Feb 25–27, 2021</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>Personalized Tacrolimus Dosing in Liver Transplant Immunosuppression using CURATE.AI Dosing Optimization Platform</h4>
+            <p>Cutting Edge of Transplantation 2021 · Online</p></div></div>
         </details>
         <details class="yg">
           <summary><span class="y">2020</span><span class="c">2 presentations</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Oct 14–17, 2020</div><div>
-            <h4>CURATE.AI Personalized Tacrolimus Dosing for Liver Transplant Patients: A Retrospective Study</h4>
-            <p>BMES Virtual Annual Meeting (co-author) · Online</p></div></div>
-          <div class="talk"><div class="when">Jan 25–29, 2020</div><div>
-            <h4>Optimizing Nanodiamond-Doxorubicin Complexes toward Efficient Drug Loading and Sustained Release</h4>
+          <div class="talk" data-role="coauthor"><div class="when">Oct 14–17, 2020</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>CURATE.AI Personalized Tacrolimus Dosing for Liver Transplant Patients: A Retrospective Study</h4>
+            <p>BMES Virtual Annual Meeting · Online</p></div></div>
+          <div class="talk" data-role="presenter"><div class="when">Jan 25–29, 2020</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>Optimizing Nanodiamond-Doxorubicin Complexes toward Efficient Drug Loading and Sustained Release</h4>
             <p>SLAS 2020 · San Diego, CA, USA · <span class="award">SLAS Tony B. Scholar</span></p></div></div>
         </details>
         <details class="yg">
-          <summary><span class="y">2019</span><span class="c">6 presentations</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Oct 16–19, 2019</div><div>
-            <h4>N-of-1 Learning Trajectory Profiles: Personalizing Digital Therapeutics with CURATE.AI; A Pilot Study on Digital Therapeutics: The Impact of MATB Session Length on Cognitive Improvement</h4>
-            <p>BMES Annual Meeting (co-author) · Philadelphia, PA, USA</p></div></div>
-          <div class="talk"><div class="when">Sep 6–7, 2019</div><div>
-            <h4>CURATE.AI: Personalizing Digital Therapeutics with N.1 Profiles</h4>
-            <p>NUHS Innovation Summit 2019 (co-author) · Singapore</p></div></div>
-          <div class="talk"><div class="when">Jun 1–5, 2019</div><div>
-            <h4>CURATE.AI: Personalized Liver Transplant Tacrolimus Dosing</h4>
-            <p>American Transplant Congress 2019 (co-author) · Boston, MA, USA · <span class="award">Poster of Distinction</span></p></div></div>
-          <div class="talk"><div class="when">May 21, 2019</div><div>
-            <h4>Prospective Modulation of Combination Chemotherapy Dosing in a Metastatic Castration-resistant Prostate Cancer Patient using CURATE.AI</h4>
+          <summary><span class="y">2019</span><span class="c">7 presentations</span><span class="chev" aria-hidden="true">›</span></summary>
+          <div class="talk" data-role="coauthor"><div class="when">Oct 16–19, 2019</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>N-of-1 Learning Trajectory Profiles: Personalizing Digital Therapeutics with CURATE.AI</h4>
+            <p>BMES Annual Meeting · Philadelphia, PA, USA</p></div></div>
+          <div class="talk" data-role="coauthor"><div class="when">Oct 16–19, 2019</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>A Pilot Study on Digital Therapeutics: The Impact of MATB Session Length on Cognitive Improvement</h4>
+            <p>BMES Annual Meeting · Philadelphia, PA, USA</p></div></div>
+          <div class="talk" data-role="coauthor"><div class="when">Sep 6–7, 2019</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>CURATE.AI: Personalizing Digital Therapeutics with N.1 Profiles</h4>
+            <p>NUHS Innovation Summit 2019 · Singapore</p></div></div>
+          <div class="talk" data-role="coauthor"><div class="when">Jun 1–5, 2019</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>CURATE.AI: Personalized Liver Transplant Tacrolimus Dosing</h4>
+            <p>American Transplant Congress 2019 · Boston, MA, USA · <span class="award">Poster of Distinction</span></p></div></div>
+          <div class="talk" data-role="presenter"><div class="when">May 21, 2019</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>Prospective Modulation of Combination Chemotherapy Dosing in a Metastatic Castration-resistant Prostate Cancer Patient using CURATE.AI</h4>
             <p>UCLA Undergraduate Research Week · Los Angeles, CA, USA</p></div></div>
-          <div class="talk"><div class="when">Feb 21–23, 2019</div><div>
-            <h4>CURATE.AI: Personalized Liver Transplant Tacrolimus Dosing</h4>
-            <p>Cutting Edge of Transplantation 2019 (co-author) · Phoenix, AZ, USA</p></div></div>
-          <div class="talk"><div class="when">Feb 6–9, 2019</div><div>
-            <h4>Prospective Modulation of Combination Chemotherapy Dosing in a Metastatic Castration-resistant Prostate Cancer Patient using CURATE.AI</h4>
+          <div class="talk" data-role="coauthor"><div class="when">Feb 21–23, 2019</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>CURATE.AI: Personalized Liver Transplant Tacrolimus Dosing</h4>
+            <p>Cutting Edge of Transplantation 2019 · Phoenix, AZ, USA</p></div></div>
+          <div class="talk" data-role="presenter"><div class="when">Feb 6–9, 2019</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>Prospective Modulation of Combination Chemotherapy Dosing in a Metastatic Castration-resistant Prostate Cancer Patient using CURATE.AI</h4>
             <p>SLAS 2019 · Washington, D.C., USA · <span class="award">SLAS Tony B. Scholar</span></p></div></div>
         </details>
         <details class="yg">
           <summary><span class="y">2018</span><span class="c">3 presentations</span><span class="chev" aria-hidden="true">›</span></summary>
-          <div class="talk"><div class="when">Dec 10–14, 2018</div><div>
-            <h4>Individualizing Multi-Drug Therapy for Pediatric Acute Lymphoblastic Leukemia Using CURATE.AI</h4>
-            <p>Micro and Nanoengineering in Medicine Conference (co-author) · Kauai, HI, USA</p></div></div>
-          <div class="talk"><div class="when">Jul 29 – Aug 3, 2018</div><div>
-            <h4>An Augmented AI-Based Digital Health Application to Optimize N-of-1 Combination Therapy for Oncologic Indications</h4>
+          <div class="talk" data-role="coauthor"><div class="when">Dec 10–14, 2018</div><div>
+            <h4><span class="role-tag coauthor">Co-author</span>Individualizing Multi-Drug Therapy for Pediatric Acute Lymphoblastic Leukemia Using CURATE.AI</h4>
+            <p>Micro and Nanoengineering in Medicine Conference · Kauai, HI, USA</p></div></div>
+          <div class="talk" data-role="presenter"><div class="when">Jul 29 – Aug 3, 2018</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>An Augmented AI-Based Digital Health Application to Optimize N-of-1 Combination Therapy for Oncologic Indications</h4>
             <p>Gordon Research Conference: Personalized Medicine · HKUST, Hong Kong SAR</p></div></div>
-          <div class="talk"><div class="when">May 22, 2018</div><div>
-            <h4>Comprehensive Analysis of Nanodiamond-Antibiotic/Doxorubicin Multi-Drug Loading and Elution</h4>
+          <div class="talk" data-role="presenter"><div class="when">May 22, 2018</div><div>
+            <h4><span class="role-tag presenter">Presenter</span>Comprehensive Analysis of Nanodiamond-Antibiotic/Doxorubicin Multi-Drug Loading and Elution</h4>
             <p>UCLA Undergraduate Research Week · Los Angeles, CA, USA</p></div></div>
         </details>
       </div>
@@ -1312,66 +1455,99 @@
 <!-- SERVICE, COMMUNITY, MEDIA -->
 <section id="service">
   <div class="wrap">
-    <h2>Service, Community &amp; Media</h2>
+    <h2>Services &amp; Community</h2>
 
     <div class="cols">
       <div>
-        <h3 class="sub">Editorial &amp; peer review</h3>
-        <ul class="plain">
-          <li><b>Editorial Board Member</b>, Technology and Health Care</li>
-          <li>Reviewer: ACS Nano · Advanced Healthcare Materials · Advanced Materials · Frontiers in Digital Health · Technology and Health Care</li>
-          <li>Scholarship reviewer: UCLA Alumni, Transfer Alumni, Parents' Council Emeriti, True Bruin Distinguished Senior, UCLA Samueli, and APIA Scholarships</li>
-        </ul>
+        <h3 class="sub">Professional service</h3>
+        <div class="as-cards">
+          <div class="card">
+            <div class="as-h"><span class="as-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><h4>Editorial Board Member</h4></div>
+            <div><span class="tag">Technology and Health Care</span></div>
+          </div>
+          <div class="card">
+            <div class="as-h"><span class="as-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 8h5M11 12h5"/></svg></span><h4>Journal Reviewer</h4></div>
+            <div><span class="tag">ACS Nano</span><span class="tag">Advanced Healthcare Materials</span><span class="tag">Frontiers in Digital Health</span><span class="tag">Technology and Health Care</span></div>
+          </div>
+          <div class="card">
+            <div class="as-h"><span class="as-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><h4>Scholarship Reviewer</h4></div>
+            <div><span class="tag">UCLA Alumni Scholarships</span><span class="tag">UCLA Transfer Alumni Scholarships</span><span class="tag">UCLA Parents’ Council Emeriti Scholarship</span><span class="tag">UCLA True Bruin Distinguished Senior Award</span><span class="tag">UCLA Samueli Scholarships for Undergraduates</span><span class="tag">Asian Pacific Islander American (APIA) Scholarships</span></div>
+          </div>
+        </div>
 
-        <h3 class="sub">Entrepreneurship</h3>
-        <ul class="plain">
-          <li><b>Zero to One Entrepreneurship Program Finalist</b> (NUS Business School &amp; Meet Ventures, Sep 2022), with a business proposal built on WisDM Green for agritech and cell-cultured meat.</li>
-        </ul>
-
-        <h3 class="sub">Memberships</h3>
-        <ul class="plain">
-          <li>Society for Laboratory Automation and Screening (SLAS), 2022</li>
-          <li>Chinese-American Engineers and Scientists Association of Southern California (CESASC), 2019</li>
-          <li>UCLA Alumni Scholars Club, 2016</li>
-        </ul>
-
-        <h3 class="sub">Languages</h3>
-        <ul class="plain">
-          <li><b>English</b>, native</li>
-          <li><b>Chinese</b>, native</li>
-          <li><b>Spanish</b>, limited working proficiency</li>
-        </ul>
+        <h3 class="sub">Professional memberships</h3>
+        <div class="mb-grid">
+          <div class="card mb-card">
+            <span class="mb-logo" data-org="slas"><img src="images/slas-logo.png" alt="SLAS logo" width="960" height="260"></span>
+            <div><h4>Society for Laboratory Automation and Screening (SLAS)</h4><div class="mb-year">2022</div></div>
+          </div>
+          <div class="card mb-card">
+            <span class="mb-logo fill" data-org="cesasc"><img src="images/cesasc-logo.png" alt="CESASC logo" width="400" height="400"></span>
+            <div><h4>Chinese-American Engineers and Scientists Association of Southern California (CESASC)</h4><div class="mb-year">2019</div></div>
+          </div>
+          <div class="card mb-card">
+            <span class="mb-logo" data-org="ucla-asc"><img src="images/ucla-asc-logo.png" alt="UCLA Alumni Scholars Club logo" width="680" height="182"></span>
+            <div><h4>UCLA Alumni Scholars Club</h4><div class="mb-year">2016</div></div>
+          </div>
+        </div>
       </div>
       <div>
-        <h3 class="sub">Community engagement &amp; science communication</h3>
-        <div class="entry"><div class="when">2021 – 2022</div><div>
-          <h4>Science Communication in Chinese</h4>
-          <div class="org">National Library Board, Volunteer</div>
-          <ul><li>Created Chinese-language research storyboards, videos, and exhibition materials for general audiences.</li></ul></div></div>
-        <div class="entry"><div class="when">Jan 2021</div><div>
-          <h4>Digital Therapeutics Engagement</h4>
-          <div class="org">Sunlove Marsiling Senior Activity Centre, Volunteer</div>
-          <ul><li>Guided older adults in using MATB, a digital multitasking platform.</li></ul></div></div>
-        <div class="entry"><div class="when">2016 – 2019</div><div>
-          <h4>Patient Navigator &amp; Translator (Chinese)</h4>
-          <div class="org">APA Health CARE at UCLA</div>
-          <ul><li>Supported healthcare access for Asian and Pacific Islander communities across Greater Los Angeles.</li></ul></div></div>
-        <div class="entry"><div class="when">Summer 2017</div><div>
-          <h4>Teaching Assistant &amp; Volunteer</h4>
-          <div class="org">Summer Service and Learning Program in Rural China, Tsinghua University</div>
-          <ul><li>Taught English, STEM, and Chinese to 500+ students in rural Sichuan and Shaanxi.</li></ul></div></div>
+        <div class="cv-head ce-head">
+          <h3 class="sub">Community engagement</h3>
+          <div class="cv-nav" id="ceNav"><button type="button" id="cePrev" aria-label="Previous activities">‹</button><button type="button" id="ceNext" aria-label="Next activities">›</button></div>
+        </div>
+        <div class="cv-wrap" id="ceWrap">
+          <ul class="cv-track ce-track" id="ceTrack" aria-label="Community engagement">
+          <li class="ce-card">
+            <div class="ce-photo"><img src="images/community/nlb-science-communication.jpg" alt="NUS researchers at the National Library Board science communication exhibition, in front of bilingual research posters" loading="lazy" width="960" height="720"></div>
+            <div class="ce-date">2022</div>
+            <h4>Science Communication in Chinese</h4>
+            <div class="ce-org">National Library Board · Volunteer</div>
+            <p>Created Chinese-language research storyboards, videos, and exhibition materials for general audiences.</p>
+          </li>
+          <li class="ce-card">
+            <div class="ce-photo"><img src="images/community/sunlove-digital-therapeutics.jpg" alt="Volunteers and staff outside Sunlove Senior Activity Centre @ Marsiling" loading="lazy" width="1400" height="934"></div>
+            <div class="ce-date">2021</div>
+            <h4>Digital Therapeutics Engagement</h4>
+            <div class="ce-org">Sunlove Marsiling Senior Activity Centre · Volunteer</div>
+            <p>Guided older adults in using MATB, a digital multitasking platform.</p>
+          </li>
+          <li class="ce-card">
+            <div class="ce-photo"><img src="images/community/apa-health-care.jpg" alt="APA Health CARE volunteers at the David Geffen School of Medicine at UCLA" loading="lazy" width="1027" height="685"></div>
+            <div class="ce-date">2016 – 2019</div>
+            <h4>Patient Navigator &amp; Translator (Chinese)</h4>
+            <div class="ce-org">APA Health CARE at UCLA</div>
+            <p>Supported healthcare access for Asian and Pacific Islander communities across Greater Los Angeles.</p>
+          </li>
+          <li class="ce-card">
+            <div class="ce-photo"><img src="images/community/tsinghua-rural-china.jpg" alt="Tsinghua University summer service volunteers with students at a school in rural China" loading="lazy" width="1200" height="800"></div>
+            <div class="ce-date">2017</div>
+            <h4>Teaching Assistant &amp; Volunteer</h4>
+            <div class="ce-org">Summer Service and Learning Program in Rural China, Tsinghua University</div>
+            <p>Taught English, STEM, and Chinese to 500+ students in rural Sichuan and Shaanxi.</p>
+          </li>
+          </ul>
+        </div>
+        <div class="cv-dots" id="ceDots" aria-hidden="true"></div>
       </div>
     </div>
 
-    <h3 class="sub" style="margin-top:48px">Media coverage</h3>
-    <div class="media-row"><b>CURATE.AI: Personalized treatment of metastatic cancer</b><span>NUS News · Today Online · Futurity · Tech Explorist · Lianhe Zaobao · Daily Mail · Wired (Italy) · Zenith Epigenetics · Nature Portfolio</span></div>
-    <div class="media-row"><b>CURATE.AI: Digital therapeutics for cognitive decline prevention</b><span>NUS News · Science Daily · Neuro Science News · Tech Explorist · Straits Times · Lianhe Zaobao</span></div>
-    <div class="media-row"><b>IDentif.AI: Infectious diseases &amp; pandemic readiness</b><span>NUS News · Straits Times · IES and ASEAN Awards</span></div>
-    <div class="media-row"><b>WisDM Green: Sustainable food production</b><span>NUS News · Straits Times</span></div>
-    <div class="media-row"><b>N-of-1 Health Optimization</b><span>NUS News · TechEDT · MedicalXPress · World Journal (USA) · Capital 95.8 FM (radio interview) · Lianhe Zaobao</span></div>
-    <div class="media-row"><b>AI-assisted 3D bioprinting of personalized gum tissue grafts</b><span>NUS News · NUS CDE News · BioSpectrum Asia</span></div>
-    <div class="media-row"><b>AI-designed sex-specific drug combinations for heart valve disease</b><span>NUS News · NUS CDE News · TechEDT · Technology Networks · Archyde · MedicalXPress</span></div>
-    <div class="media-row"><b>DELTA: Strengthening biological resilience</b><span>NUS Medicine News · 8 World News · Mothership · Channel News Asia · Asia One · MedicalXPress</span></div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <h2>In the News</h2>
+    <div class="md-hero">
+      <a class="md-shot" href="https://mothership.sg/2026/08/nus-professor-15-years-younger-longevity-experiment/" target="_blank" rel="noopener"><div class="md-bar"><i></i><i></i><i></i><span>mothership.sg</span></div><div class="md-view"><img src="images/media/mothership-n-of-1.jpg" alt="Mothership article: NUS professor, 47, becomes own test subject in longevity study, cuts biological age to 32" loading="lazy" width="1200" height="750"></div></a>
+      <div class="md-cap"><div class="md-out">Mothership</div><h3>DELTA: N-of-1 Health Optimization</h3><p>Also covered by NUS News, TechEDT, MedicalXPress, World Journal (USA), Capital 95.8 FM (radio interview), and Lianhe Zaobao.</p></div>
+    </div>
+    <div class="md-grid">
+      <div class="md-card"><a href="https://medicine.nus.edu.sg/news/ai-designs-drug-combinations-specifically-for-women-or-men-to-optimise-heart-valve-disease-treatment/" target="_blank" rel="noopener"><div class="md-shot"><div class="md-bar"><i></i><i></i><i></i><span>medicine.nus.edu.sg</span></div><div class="md-view"><img src="images/media/nus-medicine-heart-valve.jpg" alt="NUS Medicine article: AI designs drug combinations specifically for women or men to optimise heart valve disease treatment" loading="lazy" width="1200" height="750"></div></div><div class="md-out">NUS Medicine</div><h4>AI-designed sex-specific drug combinations for heart valve disease</h4></a></div>
+      <div class="md-card"><a href="https://www.straitstimes.com/singapore/plant-medicine-using-ai-to-optimise-soil-composition-while-increasing-crop-yield" target="_blank" rel="noopener"><div class="md-shot"><div class="md-bar"><i></i><i></i><i></i><span>straitstimes.com</span></div><div class="md-view"><img src="images/media/straits-times-wisdm-green.jpg" alt="The Straits Times article: Plant medicine: Using AI to optimise soil composition while increasing crop yield" loading="lazy" width="1200" height="750"></div></div><div class="md-out">The Straits Times</div><h4>WisDM Green: Sustainable food production</h4></a></div>
+      <div class="md-card"><a href="https://www.straitstimes.com/singapore/nus-scientists-leverage-ai-platform-to-improve-effectiveness-of-covid-19-drugs-against-omicron" target="_blank" rel="noopener"><div class="md-shot"><div class="md-bar"><i></i><i></i><i></i><span>straitstimes.com</span></div><div class="md-view"><img src="images/media/straits-times-identif-ai.jpg" alt="The Straits Times article: NUS scientists use AI platform to improve effectiveness of Covid-19 drugs against Omicron" loading="lazy" width="1200" height="750"></div></div><div class="md-out">The Straits Times</div><h4>IDentif.AI: Infectious diseases &amp; pandemic readiness</h4></a></div>
+      <div class="md-card"><a href="https://www.dailymail.co.uk/health/article-6113611/Artificial-intelligence-stopped-prostate-cancer-spreading-advanced-patient.html" target="_blank" rel="noopener"><div class="md-shot"><div class="md-bar"><i></i><i></i><i></i><span>dailymail.co.uk</span></div><div class="md-view"><img src="images/media/daily-mail-curate-ai.jpg" alt="Daily Mail article: Artificial intelligence stopped prostate cancer spreading by continually assessing a patient's response to drugs and then readjusting the doses" loading="lazy" width="1200" height="750"></div></div><div class="md-out">Daily Mail</div><h4>CURATE.AI: Personalized treatment of metastatic cancer</h4></a></div>
+    </div>
   </div>
 </section>
 
@@ -1379,7 +1555,7 @@
   <div class="wrap">
     <div>
       <b style="color:var(--ink)">Peter Wang, PhD</b><br>
-      The N.1 Institute for Health, National University of Singapore<br>
+      The Institute for Digital Medicine, NUS<br>
       <a href="mailto:pwang96@g.ucla.edu">pwang96@g.ucla.edu</a> · <a href="https://www.linkedin.com/in/peter-wang-a67986127/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=69vyEY0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
     </div>
     <div>© <span id="year">2026</span> Peter Wang</div>
@@ -1388,7 +1564,7 @@
 
 <script>
   // Publication filters
-  const buttons = document.querySelectorAll('.filters button');
+  const buttons = document.querySelectorAll('#publications .filters button');
   const pubs = document.querySelectorAll('ol.pubs li');
   buttons.forEach(btn => btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
@@ -1454,20 +1630,20 @@
     el.appendChild(btn);
   });
   document.getElementById('year').textContent = new Date().getFullYear();
-  // Journal covers gallery: arrows, dots, and edge fade
-  (() => {
-    const t = document.getElementById('cvTrack');
+  // Swipeable galleries (journal covers, featured publications): arrows, dots, and edge fade
+  function gallery(id) {
+    const t = document.getElementById(id + 'Track');
     if (!t) return;
-    const w = document.getElementById('cvWrap'), pv = document.getElementById('cvPrev'), nx = document.getElementById('cvNext'), dots = document.getElementById('cvDots');
+    const w = document.getElementById(id + 'Wrap'), pv = document.getElementById(id + 'Prev'), nx = document.getElementById(id + 'Next'), dots = document.getElementById(id + 'Dots'), nav = document.getElementById(id + 'Nav');
     const cards = [...t.children];
     const step = () => cards[0].offsetWidth + 20;
-    // One dot per scroll stop (not per cover): the last stop is when the final cover is fully in view
+    // One dot per scroll stop (not per card): the last stop is when the final card is fully in view
     function buildDots() {
       const max = t.scrollWidth - t.clientWidth;
       const n = max > 4 ? Math.ceil((max - 4) / step()) + 1 : 0;
       if (dots.children.length !== n) dots.innerHTML = '<span></span>'.repeat(n);
       dots.hidden = n === 0;
-      document.querySelector('.cv-nav').hidden = n === 0;
+      nav.hidden = n === 0;
     }
     pv.addEventListener('click', () => t.scrollBy({ left: -step() }));
     nx.addEventListener('click', () => t.scrollBy({ left: step() }));
@@ -1484,8 +1660,28 @@
     addEventListener('resize', () => { buildDots(); upd(); });
     buildDots();
     upd();
-  })();
+  }
+  gallery('cv');
+  gallery('fp');
+  gallery('ce');
 
+</script>
+<script>
+  // Other presentations: filter by role (Presenter / Co-author)
+  (() => {
+    const btns = document.querySelectorAll('.talk-filters button'), groups = document.querySelectorAll('.talk-years .yg');
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      const r = btn.dataset.role;
+      btns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      groups.forEach(g => {
+        let n = 0;
+        g.querySelectorAll('.talk').forEach(t => { const show = r === 'all' || t.dataset.role === r; t.classList.toggle('hidden', !show); n += show; });
+        g.querySelector('.c').textContent = n + (n === 1 ? ' presentation' : ' presentations');
+        g.classList.toggle('hidden', n === 0);
+        g.open = r === 'all' ? g.dataset.defaultOpen === '1' : true;
+      });
+    }));
+  })();
 </script>
 </body>
 </html>
