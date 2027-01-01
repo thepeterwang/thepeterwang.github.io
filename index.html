@@ -507,8 +507,8 @@
       <div class="role">Research Fellow, The Institute for Digital Medicine, National University of Singapore<br>Lecturer, Yong Loo Lin School of Medicine, National University of Singapore</div>
       <p class="lede">From Los Angeles to Singapore, I have been building AI-driven digital medicine platforms for global healthcare challenges, spanning combination therapies for infectious diseases, N-of-1 health optimization for healthy aging, and personalized dosing. I have also repositioned them to design clinically relevant cryopreservation formulations and enhance sustainable food production. Featured by the World Health Organization and UNESCO, these platforms have contributed to life-saving clinical outcomes.</p>
       <div class="actions">
-        <a class="btn primary" href="mailto:pwang96@g.ucla.edu"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>Email me</a>
-        <a class="btn" href="cv.pdf" download><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
+        <a class="btn primary js-email" href="#contact" data-u="wwpisl" data-d="gs.ude.sun"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>Email me</a>
+        <a class="btn" href="Peter-Wang-CV.pdf" download="PETER WANG CV (Jan 2027).pdf"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
         <a class="btn" href="https://scholar.google.com/citations?user=69vyEY0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14 2 9.5Z"/><path d="M6 11.5v4.2c0 1.3 2.7 2.8 6 2.8s6-1.5 6-2.8v-4.2M22 9.5v5"/></svg>Google Scholar</a>
         <a class="btn" href="https://www.linkedin.com/in/peter-wang-a67986127/" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5c0-1.7 1.1-3 2.6-3S17 11.6 17 13.3V17"/></svg>LinkedIn</a>
       </div>
@@ -518,7 +518,7 @@
     <div class="stats">
       <div class="stat"><b>26</b><span>Peer-reviewed articles</span></div>
       <div class="stat"><b>15</b><span>Google Scholar h-index</span></div>
-      <div class="stat"><b>823</b><span>Citations</span></div>
+      <div class="stat"><b>825</b><span>Citations</span></div>
       <div class="stat"><b>4</b><span>Patents &amp; filings</span></div>
     </div>
   </div>
@@ -552,7 +552,7 @@
       </svg></div>
         <div>
           <h4>N-of-1 Health Optimization</h4>
-          <p>Leading the first-of-its-kind DELTA trial, a digital longevity trial that derives resilience-driven insights from longitudinal biomarker data.</p>
+          <p>Leading the first-in-kind DELTA trial, a digital longevity trial that derives resilience-driven insights from longitudinal biomarker data.</p>
           <span class="tag">Longevity</span><span class="tag">Digital health</span><span class="tag">Aging</span>
         </div>
       </div>
@@ -979,7 +979,7 @@
     <div class="scholar">
       <a class="st st-link" href="https://scholar.google.com/citations?user=69vyEY0AAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>View on Google Scholar →</a>
       <div class="st"><b>15</b><span>h-index</span></div>
-      <div class="st"><b>823</b><span>Citations</span></div>
+      <div class="st"><b>825</b><span>Citations</span></div>
       <div class="st st-key"><b>*</b><span>Co-first authors</span></div>
       <div class="st st-key"><b>#</b><span>Co-corresponding authors</span></div>
     </div>
@@ -1556,7 +1556,7 @@
     <div>
       <b style="color:var(--ink)">Peter Wang, PhD</b><br>
       The Institute for Digital Medicine, NUS<br>
-      <a href="mailto:pwang96@g.ucla.edu">pwang96@g.ucla.edu</a> · <a href="https://www.linkedin.com/in/peter-wang-a67986127/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=69vyEY0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="js-email" href="#contact" data-u="wwpisl" data-d="gs.ude.sun" data-show>lsipww [at] nus [dot] edu [dot] sg</a> · <a href="https://www.linkedin.com/in/peter-wang-a67986127/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://scholar.google.com/citations?user=69vyEY0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
     </div>
     <div>© <span id="year">2026</span> Peter Wang</div>
   </div>
@@ -1682,6 +1682,15 @@
       });
     }));
   })();
+</script>
+<script>
+  /* Spam-bot protection: the address is stored reversed and split, and assembled only in the browser */
+  document.querySelectorAll('.js-email').forEach(function (a) {
+    var r = function (x) { return x.split('').reverse().join(''); };
+    var e = r(a.dataset.u) + '@' + r(a.dataset.d);
+    a.href = 'mailto:' + e;
+    if (a.hasAttribute('data-show')) a.textContent = e;
+  });
 </script>
 </body>
 </html>
